@@ -1,0 +1,160 @@
+body{
+    margin:0;
+    padding:20px;
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.7),
+    rgba(0,0,0,.9)),
+    url("../img/immortal.png");
+
+    background-size:cover;
+    background-position:center;
+
+    font-family:Arial, sans-serif;
+    color:white;
+}
+
+.memory-container{
+    max-width:500px;
+    margin:auto;
+    text-align:center;
+}
+
+h1{
+    margin-bottom:5px;
+}
+
+p{
+    opacity:.8;
+}
+
+.top-bar{
+    margin:20px 0;
+}
+
+#pairs{
+    background:#162d5c;
+    padding:10px 20px;
+    border-radius:20px;
+    border:1px solid gold;
+}
+
+.game-board{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.card{
+    aspect-ratio:1/1;
+    perspective:1000px;
+    cursor:pointer;
+}
+
+.card-inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:.5s;
+}
+
+.card.flip .card-inner{
+    transform:rotateY(180deg);
+}
+
+.front,
+.back{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    border-radius:15px;
+
+    backface-visibility:hidden;
+}
+
+.back{
+    background:
+    linear-gradient(135deg,#173a74,#09152d);
+
+    border:2px solid gold;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:28px;
+    color:white;
+}
+
+.front{
+    transform:rotateY(180deg);
+    overflow:hidden;
+}
+
+.front img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.card.matched{
+    box-shadow:
+    0 0 15px gold,
+    0 0 30px gold;
+}
+
+.moves{
+    margin-top:20px;
+}
+
+.win-popup{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.85);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-content{
+    background:#101b33;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    border:2px solid gold;
+
+    text-align:center;
+}
+
+.popup-content button{
+    margin-top:20px;
+
+    padding:12px 25px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:gold;
+
+    cursor:pointer;
+
+    font-weight:bold;
+}
+
+@media(max-width:480px){
+
+    .game-board{
+        gap:8px;
+    }
+
+}
