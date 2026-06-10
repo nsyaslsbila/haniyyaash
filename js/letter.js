@@ -1,33 +1,21 @@
-const music =
-document.getElementById(
-"bgMusic"
-);
+const music = document.getElementById("bgMusic");
 
-window.addEventListener(
-"load",
-()=>{
+window.addEventListener("load", () => {
 
-music.play().catch(()=>{
+music.play().catch(() => {
 
-document.body.addEventListener(
-"click",
-()=>{
-
+document.body.addEventListener("click", () => {
 music.play();
-
-},
-{once:true}
-);
+},{ once:true });
 
 });
 
-}
-);
+});
+
+/* IMMORTAL FALL */
 
 const container =
-document.getElementById(
-"falling-container"
-);
+document.getElementById("falling-container");
 
 function createLogo(){
 
@@ -37,12 +25,10 @@ document.createElement("img");
 logo.src =
 "../img/immortal.png";
 
-logo.classList.add(
-"falling-logo"
-);
+logo.classList.add("falling-logo");
 
 const size =
-25 + Math.random()*30;
+20 + Math.random()*30;
 
 logo.style.width =
 size + "px";
@@ -51,24 +37,23 @@ logo.style.left =
 Math.random()*100 + "vw";
 
 logo.style.animationDuration =
-(6 + Math.random()*6) + "s";
+(8 + Math.random()*6) + "s";
 
-container.appendChild(
-logo
-);
+container.appendChild(logo);
 
-setTimeout(()=>{
-
+setTimeout(() => {
 logo.remove();
-
-},12000);
+},15000);
 
 }
 
-setInterval(
-createLogo,
-400
-);
+for(let i=0;i<40;i++){
+setTimeout(createLogo,i*200);
+}
+
+setInterval(createLogo,350);
+
+/* ANIMATION PARAGRAPH */
 
 const observer =
 new IntersectionObserver(
@@ -79,9 +64,7 @@ entries.forEach(entry=>{
 
 if(entry.isIntersecting){
 
-entry.target.classList.add(
-"show"
-);
+entry.target.classList.add("show");
 
 }
 
@@ -90,16 +73,14 @@ entry.target.classList.add(
 },
 
 {
-threshold:0.15
+threshold:0.1
 }
 
 );
 
 document
-.querySelectorAll(
-".letter-content p"
-)
-.forEach(p=>{
+.querySelectorAll(".letter-content p")
+.forEach((p)=>{
 
 observer.observe(p);
 

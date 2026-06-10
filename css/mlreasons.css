@@ -1,0 +1,120 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+
+background:
+radial-gradient(circle at top,
+rgba(79,172,254,.4),
+transparent 35%),
+
+linear-gradient(
+180deg,
+#071120,
+#0b1830,
+#071120
+);
+
+min-height:100vh;
+
+padding:40px 20px;
+
+color:white;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+}
+
+h1{
+
+text-align:center;
+
+font-size:32px;
+
+color:#ffd66b;
+
+text-shadow:
+0 0 15px #4facfe,
+0 0 30px #4facfe;
+}
+
+.subtitle{
+
+text-align:center;
+
+margin-top:10px;
+margin-bottom:40px;
+
+color:#b8c8ff;
+}
+
+.card{
+
+display:flex;
+align-items:center;
+
+gap:20px;
+
+padding:16px;
+
+margin-bottom:20px;
+
+cursor:pointer;
+
+border-radius:20px;
+
+background:
+rgba(255,255,255,.05);
+
+backdrop-filter:blur(10px);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+box-shadow:
+0 0 25px rgba(79,172,254,.15);
+
+transition:.4s;
+}
+
+.card:hover{
+
+transform:translateY(-5px);
+
+box-shadow:
+0 0 35px rgba(79,172,254,.4);
+}
+
+.card img{
+
+width:65px;
+height:65px;
+
+border-radius:50%;
+}
+
+.card h3{
+
+font-size:22px;
+
+color:#ffd66b;
+}
+
+.card p{
+
+margin-top:10px;
+
+display:none;
+
+line-height:1.6;
+}
+
+.card.active p{
+display:block;
+}
